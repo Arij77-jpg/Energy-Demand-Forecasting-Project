@@ -33,7 +33,7 @@ if uploaded_file is not None:
 
         st.subheader("24-Hour Ahead Forecast (First Row)")
         forecast_df = pd.DataFrame({
-            "Hour_Ahead": [f"t+{h}h" for h in range(1, 25)],
+            "Hour_Ahead": [f"t+{h:02d}h" for h in range(1, 25)],
             "Predicted_kW": preds_24h[0]
         })
         st.line_chart(forecast_df.set_index("Hour_Ahead"))
